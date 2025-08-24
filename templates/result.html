@@ -1,0 +1,163 @@
+<!-- templates/result.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 30px;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #4b6cb7, #182848);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            margin: -30px -30px 30px -30px;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .result-box {
+            background: #e8f4fc;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .result-title {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .prediction {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 15px 0;
+        }
+        
+        .prediction.excellent {
+            color: #27ae60;
+        }
+        
+        .prediction.good {
+            color: #2ecc71;
+        }
+        
+        .prediction.average {
+            color: #f39c12;
+        }
+        
+        .prediction.poor {
+            color: #e67e22;
+        }
+        
+        .prediction.fail {
+            color: #e74c3c;
+        }
+        
+        .explanation {
+            color: #7f8c8d;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+        
+        .back-btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background: #4b6cb7;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .back-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            color: white;
+        }
+        
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-chart-line"></i> Prediction Result</h1>
+        </div>
+        
+        <div class="result-box">
+            <p class="result-title">Predicted Performance Class:</p>
+            <p class="prediction {{ prediction.lower() }}">{{ prediction }}</p>
+            
+            {% if prediction == "Excellent" %}
+            <p class="explanation">
+                This intern shows outstanding performance across all metrics. 
+                They consistently attend, submit high-quality assignments, excel in exams, 
+                and deliver excellent projects.
+            </p>
+            {% elif prediction == "Good" %}
+            <p class="explanation">
+                This intern demonstrates strong performance with room for improvement in some areas. 
+                They are reliable and produce good quality work.
+            </p>
+            {% elif prediction == "Average" %}
+            <p class="explanation">
+                This intern meets basic expectations but could improve in several areas. 
+                Additional guidance and support may help enhance their performance.
+            </p>
+            {% elif prediction == "Poor" %}
+            <p class="explanation">
+                This intern is struggling to meet expectations. 
+                They may need additional training, mentoring, or clearer guidance to improve.
+            </p>
+            {% else %}
+            <p class="explanation">
+                This intern is not meeting minimum performance standards. 
+                Immediate intervention and a performance improvement plan may be necessary.
+            </p>
+            {% endif %}
+        </div>
+        
+        <div class="actions">
+            <a href="/" class="back-btn"><i class="fas fa-arrow-left"></i> Make Another Prediction</a>
+        </div>
+    </div>
+</body>
+</html>
